@@ -1,4 +1,15 @@
-## Many to Many
+## Associations
+Given the models:
+```
+var Student = sequelize.define('student', { name: { type: DataTypes.STRING } }),
+    Course = sequelize.define('course', { name: { type: DataTypes.STRING } });
+
+Student.hasMany(Course);
+Course.hasMany(Semester);
+```
+
+The following routes will be created:
+
 **/students**
 * ```GET``` return a list of all students as json records
 * ```POST``` adds a new student to the list of all students
